@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopres"
+version = "0.1.0"
+description = "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals"
+requires-python = ">=3.10"
+dependencies = [
+  "apache-tvm-ffi>=0.1.9,<0.2",
+  "datasets>=4,<5",
+  "fastapi>=0.162",
+  "flashinfer-python>=0.6.4,<0.6.18",
+  "huggingface_hub>=1,<2",
+  "latex2sympy2_extended>=1.10",
+  # The benchmark tasks under scripts/tasks/ are written against this release.
+  "lm_eval==0.4.13",
+  "math-verify>=0.9",
+  "msgpack>=1.2,<2",
+  "ninja>=1.13,<2",
+  "numpy>=2,<3",
+  "psutil>=7.2,<8",
+  "pydantic>=2.14,<3",
+  "PyYAML>=6.0",
+  "pyzmq>=27,<28",
+  "safetensors>=0.7",
+  "starlette>=1,<2",
+  "torch>=2.9,<2.11",
+  "tqdm>=4.67",
+  # The model is written against v5's interfaces: the masking API, the config's `dtype` and `rope_parameters`,
+  # and the loading contract around `_is_hf_initialized`.
+  "transformers>=5.2,<5.3",
+  "triton>=3.5,<4",
+  "uvicorn>=0.54",
+  "wandb",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["loopres*", "scripts*"]
+
+[tool.setuptools.package-data]
+scripts = ["tasks/*"]
